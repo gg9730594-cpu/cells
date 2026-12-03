@@ -15,9 +15,9 @@
 </p>
 
 <p align="center">
-  <img src="https://shields.io" alt="Python 3.9+" />
-  <img src="https://shields.io" alt="License: GPL v3" />
-  <img src="https://shields.io" alt="Zero Dependencies" />
+  <img src="../assets/badge-python.svg" alt="Python 3.9+" />
+  <img src="../assets/badge-python.svg" alt="License: GPL v3" />
+  <img src="../assets/badge-python.svg" alt="Zero Dependencies" />
 </p>
 
 ---
