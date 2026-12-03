@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="../assets/badge-python.svg" alt="Python 3.9+" />
-  <img src="../assets/badge-license.svg" alt="License: GPL v3" />
-  <img src="../assets/badge-deps.svg" alt="Zero Dependencies" />
+  <img src="../assets/badge-python.png" alt="Python 3.9+" />
+  <img src="../assets/badge-license.png" alt="License: GPL v3" />
+  <img src="../assets/badge-deps.png" alt="Zero Dependencies" />
 </p>
 
 <!--
