@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cells — Temporary Named File &amp; Folder Slots</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-alt: #f6f8fa;
+            --text: #1f2328;
+            --text-muted: #59636e;
+            --border: #d0d7de;
+            --accent: #0969da;
+            --accent-hover: #0550ae;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0d1117;
+                --bg-alt: #161b22;
+                --text: #e6edf3;
+                --text-muted: #8b949e;
+                --border: #30363d;
+                --accent: #58a6ff;
+                --accent-hover: #79c0ff;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            padding: 24px;
+        }
+
+        .card {
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            padding: 40px 32px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg-alt);
+        }
+
+        .logo {
+            width: 84px;
+            height: 84px;
+            object-fit: contain;
+            border-radius: 16px;
+            background: #fff;
+            padding: 6px;
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: var(--font-mono);
+            font-size: 32px;
+            margin: 0 0 10px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 0 0 28px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: var(--bg);
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            color: #ffffff;
+        }
+
+        .btn:not(.btn-primary):hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .meta {
+            margin-top: 28px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <img src="assets/logo.png" alt="cells logo" class="logo" />
+        <h1>cells</h1>
+        <p>
+            Zero-dependency Python CLI &amp; GUI utility for temporary named file and directory storage.<br />
+            Автономная CLI- и GUI-утилита на Python для временного хранения файлов и папок.
+        </p>
+        <div class="actions">
+            <a href="en/index.html" class="btn btn-primary">English Docs</a>
+            <a href="ru/index.html" class="btn">Русская документация</a>
+        </div>
+        <div class="meta">Python 3.9+ • GNU GPLv3</div>
+    </div>
+</body>
+
+</html>
