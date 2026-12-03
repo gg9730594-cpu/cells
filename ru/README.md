@@ -16,8 +16,8 @@
 
 <p align="center">
   <img src="../assets/badge-python.svg" alt="Python 3.9+" />
-  <img src="../assets/badge-python.svg" alt="License: GPL v3" />
-  <img src="../assets/badge-python.svg" alt="Zero Dependencies" />
+  <img src="../assets/badge-license.svg" alt="License: GPL v3" />
+  <img src="../assets/badge-deps.svg" alt="Zero Dependencies" />
 </p>
 
 ---
