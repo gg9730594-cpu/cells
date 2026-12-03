@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cells — CLI &amp; GUI Utility Documentation</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-alt: #f6f8fa;
+            --text: #1f2328;
+            --text-muted: #59636e;
+            --border: #d0d7de;
+            --accent: #0969da;
+            --accent-soft: #ddf4ff;
+            --code-bg: #f6f8fa;
+            --code-border: #e1e4e8;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0d1117;
+            --bg-alt: #161b22;
+            --text: #e6edf3;
+            --text-muted: #8b949e;
+            --border: #30363d;
+            --accent: #58a6ff;
+            --accent-soft: #1f3a5f;
+            --code-bg: #161b22;
+            --code-border: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .layout {
+            display: flex;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav.sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 28px 20px 28px 0;
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .brand img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #fff;
+            padding: 2px;
+            border: 1px solid var(--border);
+        }
+
+        .brand-title {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .brand-ver {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            margin-left: 5px;
+        }
+
+        .theme-btn {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            background: var(--bg-alt);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        nav.sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav.sidebar li {
+            margin-bottom: 4px;
+        }
+
+        nav.sidebar .nav-group {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin: 18px 0 6px;
+        }
+
+        nav.sidebar a {
+            display: block;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border-left: 2px solid transparent;
+        }
+
+        nav.sidebar a:hover {
+            color: var(--accent);
+        }
+
+        nav.sidebar a.active {
+            color: var(--accent);
+            background: var(--bg-alt);
+            border-left-color: var(--accent);
+            font-weight: 600;
+        }
+
+        nav.sidebar a code {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            background: none;
+            border: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        main {
+            flex: 1;
+            min-width: 0;
+            padding: 32px 0 80px 44px;
+        }
+
+        header.hero {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 8px;
+            font-weight: 700;
+        }
+
+        .lead {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin: 0 0 16px;
+        }
+
+        .synopsis {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            padding: 10px 14px;
+            border-radius: 4px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin: 40px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+            scroll-margin-top: 24px;
+        }
+
+        h3 {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            margin: 28px 0 8px;
+            color: var(--accent);
+            scroll-margin-top: 24px;
+        }
+
+        p {
+            margin: 0 0 14px;
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 13.5px;
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        .code-wrap {
+            position: relative;
+            margin: 12px 0 18px;
+        }
+
+        pre {
+            font-family: var(--font-mono);
+            font-size: 13.5px;
+            line-height: 1.5;
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: 6px;
+            padding: 12px 95px 12px 16px;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        pre code {
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 3px 8px;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .copy-btn:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-alt);
+            font-weight: 600;
+        }
+
+        .note {
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--text-muted);
+            padding: 10px 14px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin: 16px 0;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            nav.sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 20px 0;
+            }
+
+            main {
+                padding: 24px 0 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="brand-row">
+                <a href="#overview" class="brand nav-link">
+                    <img src="../assets/logo.png" alt="cells logo" />
+                    <div>
+                        <span class="brand-title">cells</span><span class="brand-ver">v1.1</span>
+                    </div>
+                </a>
+                <div><a href="../ru/index.html" class="theme-btn lang-link" style="text-decoration:none;margin-right:6px;">RU</a><button type="button" class="theme-btn" id="themeToggle">Theme</button></div>
+            </div>
+
+            <div class="nav-group">Getting Started</div>
+            <ul>
+                <li><a href="#overview" class="nav-link active">Overview</a></li>
+                <li><a href="#install" class="nav-link">Installation</a></li>
+                <li><a href="#quickstart" class="nav-link">Quick Start</a></li>
+            </ul>
+
+            <div class="nav-group">Commands</div>
+            <ul>
+                <li><a href="#cmd-put" class="nav-link"><code>cells put</code></a></li>
+                <li><a href="#cmd-create" class="nav-link"><code>cells create</code></a></li>
+                <li><a href="#cmd-return" class="nav-link"><code>cells return</code></a></li>
+                <li><a href="#cmd-peek" class="nav-link"><code>cells peek</code></a></li>
+                <li><a href="#cmd-list" class="nav-link"><code>cells list</code></a></li>
+                <li><a href="#cmd-clear" class="nav-link"><code>cells clear</code></a></li>
+                <li><a href="#cmd-export" class="nav-link"><code>cells export</code></a></li>
+                <li><a href="#cmd-import" class="nav-link"><code>cells import</code></a></li>
+                <li><a href="#cmd-convert" class="nav-link"><code>cells convert</code></a></li>
+                <li><a href="#cmd-config" class="nav-link"><code>cells config</code></a></li>
+                <li><a href="#cmd-gui" class="nav-link"><code>cells gui</code></a></li>
+            </ul>
+
+            <div class="nav-group">Internals</div>
+            <ul>
+                <li><a href="#formats" class="nav-link">Container Formats</a></li>
+                <li><a href="#storage" class="nav-link">Storage Location</a></li>
+                <li><a href="#license" class="nav-link">License</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <header class="hero" id="overview">
+                <h1>cells — temporary named slots for files and folders</h1>
+                <p class="lead">
+                    A zero-dependency Python CLI and GUI utility for temporarily storing files and directories in named
+                    "cells", inspecting them, packing into binary containers, and restoring them back to disk.
+                </p>
+                <div class="synopsis">
+                    <strong>SYNOPSIS:</strong> cells &lt;command&gt; [options] [arguments]
+                </div>
+            </header>
+
+            <section id="install">
+                <h2>Installation</h2>
+                <p>Requires Python 3.9+ with no external dependencies. Run the included <code>install.py</code> script:
+                </p>
+                <pre><code># Install for the current user (Linux / macOS / Windows)
+cd en
+python3 install.py
+
+# Global installation to /usr/local/bin (Linux / macOS)
+sudo python3 install.py
+
+# Uninstall
+python3 install.py --uninstall</code></pre>
+            </section>
+
+            <section id="quickstart">
+                <h2>Quick Start</h2>
+                <pre><code># 1. Store a file in cell "tmp1"
+cells put tmp1 ./notes.txt
+
+# 2. Or create a new file directly inside a cell
+cells create tmp2 todo.md "Buy milk"
+
+# 3. Inspect cell contents without extracting
+cells peek tmp1
+
+# 4. Restore the file back to disk (the cell is automatically removed)
+cells return tmp1 ./notes_restored.txt
+
+# 5. Open the graphical interface
+cells gui</code></pre>
+            </section>
+
+            <section>
+                <h2>Command Reference</h2>
+
+                <h3 id="cmd-put">cells put &lt;cell&gt; &lt;path&gt;</h3>
+                <p>Copies a file or directory into a temporary cell with the given name. If the cell already exists, its
+                    previous contents are overwritten.</p>
+                <pre><code>cells put slot1 ./report.pdf
+cells put backup ./src_folder</code></pre>
+                <div class="note">The name <code>all</code> is reserved for the <code>clear</code> command and cannot be
+                    used as a cell name.</div>
+
+                <h3 id="cmd-create">cells create &lt;cell&gt; &lt;filename&gt; ["content"] [-e]</h3>
+                <p>Creates a new text file directly inside the specified cell without creating it on disk first.
+                    Optionally accepts initial content as a third argument and <code>-e</code> to open it in your system
+                    editor.</p>
+                <pre><code>cells create slot1 notes.txt
+cells create slot1 script.py "print('Hello, cells!')"
+cells create slot1 draft.md -e</code></pre>
+
+                <h3 id="cmd-return">cells return &lt;cell&gt; &lt;destination&gt; [-k | --keep]</h3>
+                <p>Restores cell contents back to disk. If an existing directory (such as <code>.</code>) is provided,
+                    the item is saved inside it with its original name. By default, the cell is deleted after returning.
+                </p>
+                <pre><code>cells return slot1 ~/Desktop/report.pdf
+cells return slot1 . --keep</code></pre>
+
+                <h3 id="cmd-peek">cells peek &lt;cell&gt; [-n &lt;lines&gt;]</h3>
+                <p>Displays cell metadata (object name, size, creation timestamp, remaining TTL) and previews text file
+                    lines or directory trees.</p>
+                <pre><code>cells peek slot1
+cells peek slot1 -n 50</code></pre>
+
+                <h3 id="cmd-list">cells list</h3>
+                <p>Shows the auto-cleanup timer status and lists all active cells currently in storage.</p>
+                <pre><code>cells list</code></pre>
+
+                <h3 id="cmd-clear">cells clear &lt;cell | all&gt;</h3>
+                <p>Removes a specific cell or clears the entire storage when <code>all</code> is passed.</p>
+                <pre><code>cells clear slot1
+cells clear all</code></pre>
+
+                <h3 id="cmd-export">cells export [-m] &lt;cell...&gt; [format] [-o &lt;path&gt;]</h3>
+                <p>Packages a single cell or a multi-cell cluster (with <code>-m</code>) into a <code>.zip</code>
+                    archive or a dedicated binary container (<code>.cell</code>, <code>.cf</code> /
+                    <code>.cellfolder</code>, <code>.ct</code> / <code>.celltissue</code>, <code>.cg</code> /
+                    <code>.cellgrid</code>).</p>
+                <pre><code># Single file (.cell) or folder (.cf / .cellfolder)
+cells export slot1 cell
+cells export backup cf
+cells export backup cellfolder -o ~/Desktop/backup.cellfolder
+
+# Multi-cell cluster (tissue .ct / .celltissue or grid .cg / .cellgrid)
+cells export -m slot1 backup ct
+cells export -m slot1 backup celltissue -o ./project.celltissue
+cells export -m slot1 backup cg</code></pre>
+
+                <h3 id="cmd-import">cells import [-m] &lt;file...&gt; [new_name]</h3>
+                <p>Imports an exported container (<code>.cell</code>, <code>.cf</code>, <code>.cellfolder</code>,
+                    <code>.ct</code>, <code>.celltissue</code>, <code>.cg</code>, <code>.cellgrid</code>) or a
+                    <code>.zip</code> archive back into cell storage.</p>
+                <pre><code>cells import slot1.cell
+cells import backup.cf new_backup
+cells import -m cells_tissue.ct</code></pre>
+
+                <h3 id="cmd-convert">cells convert &lt;source_file&gt; &lt;format_or_path&gt;</h3>
+                <p>Converts archives and containers between all supported formats without extracting them into active
+                    storage.</p>
+                <pre><code>cells convert slot1.cell zip
+cells convert backup.cf zip
+cells convert cells_tissue.ct cg
+cells convert archive.zip celltissue</code></pre>
+
+                <h3 id="cmd-config">cells config &lt;key&gt; &lt;value&gt;</h3>
+                <p>Configures automatic cell expiration (TTL).</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Key</th>
+                            <th>Values</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>timer</code></td>
+                            <td><code>True</code> / <code>False</code></td>
+                            <td>Enables or disables automatic cleanup of expired cells.</td>
+                        </tr>
+                        <tr>
+                            <td><code>ttl</code></td>
+                            <td>integer &gt; 0</td>
+                            <td>Cell time-to-live in seconds (default: <code>3600</code>).</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <pre><code>cells config timer True
+cells config ttl 600</code></pre>
+
+                <h3 id="cmd-gui">cells gui</h3>
+                <p>Launches a built-in <code>tkinter</code> graphical interface to manage cells, preview contents,
+                    export/import containers, and configure TTL settings visually.</p>
+                <pre><code>cells gui</code></pre>
+            </section>
+
+            <section id="formats">
+                <h2>Container Formats</h2>
+                <p>All binary containers share a unified header layout (8-byte magic signature, 4-byte big-endian JSON
+                    metadata length, UTF-8 metadata, and <code>zlib</code>-compressed payload) while using distinct
+                    magic bytes and file extensions:</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Extensions</th>
+                            <th>Magic Signature</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>.cell</code></td>
+                            <td><code>CELLv1\0\0</code></td>
+                            <td>Single cell containing a single file.</td>
+                        </tr>
+                        <tr>
+                            <td><code>.cf</code>, <code>.cellfolder</code></td>
+                            <td><code>CELLF1\0\0</code></td>
+                            <td>Folder cell containing an entire directory tree.</td>
+                        </tr>
+                        <tr>
+                            <td><code>.ct</code>, <code>.celltissue</code>, <code>.cg</code>, <code>.cellgrid</code>
+                            </td>
+                            <td><code>CELLT1\0\0</code></td>
+                            <td>Cluster (tissue / grid) of multiple named cells in one file.</td>
+                        </tr>
+                        <tr>
+                            <td><code>.zip</code></td>
+                            <td>Standard ZIP</td>
+                            <td>Universal archive compatible with any archive manager.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="storage">
+                <h2>Storage Location</h2>
+                <ul>
+                    <li><strong>Linux / macOS:</strong> <code>/tmp/cells_storage/</code></li>
+                    <li><strong>Windows:</strong> <code>%TEMP%\cells_storage\</code></li>
+                </ul>
+            </section>
+
+            <section id="license">
+                <h2>License</h2>
+                <p>This project is free software licensed under the <strong>GNU General Public License v3.0
+                        (GPL-3.0)</strong>.</p>
+            </section>
+
+            <footer>
+                <strong>cells</strong> Documentation • Built with pure Python and zero external dependencies • Licensed
+                under GNU GPLv3.
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        function copyText(text, btn) {
+            const done = () => {
+                btn.textContent = "Copied";
+                setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+
+        function fallbackCopy(text, done) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                done();
+            } catch (e) { }
+            document.body.removeChild(ta);
+        }
+
+        document.querySelectorAll("pre").forEach((pre) => {
+            const wrap = document.createElement("div");
+            wrap.className = "code-wrap";
+            pre.parentNode.insertBefore(wrap, pre);
+            wrap.appendChild(pre);
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "copy-btn";
+            btn.textContent = "Copy";
+            btn.addEventListener("click", () => {
+                const code = pre.querySelector("code");
+                copyText(code ? code.textContent : pre.textContent, btn);
+            });
+            wrap.appendChild(btn);
+        });
+
+        const navLinks = document.querySelectorAll(".nav-link");
+        const targets = Array.from(navLinks)
+            .map((link) => document.querySelector(link.getAttribute("href")))
+            .filter(Boolean);
+
+        function setActiveLink(id) {
+            navLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+            });
+        }
+
+        navLinks.forEach((link) => {
+            link.addEventListener("click", (e) => {
+                const href = link.getAttribute("href");
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                    setActiveLink(target.id);
+                }
+            });
+        });
+
+        window.addEventListener("scroll", () => {
+            let currentId = targets[0] ? targets[0].id : "";
+            for (const el of targets) {
+                if (el.getBoundingClientRect().top <= 100) {
+                    currentId = el.id;
+                }
+            }
+            if (currentId) setActiveLink(currentId);
+        });
+
+        const root = document.documentElement;
+        const themeBtn = document.getElementById("themeToggle");
+        let currentTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        try {
+            currentTheme = localStorage.getItem("cells-theme") || currentTheme;
+        } catch (e) { }
+
+        function applyTheme(theme) {
+            root.setAttribute("data-theme", theme);
+            themeBtn.textContent = theme === "dark" ? "Light" : "Dark";
+            try { localStorage.setItem("cells-theme", theme); } catch (e) { }
+        }
+
+        applyTheme(currentTheme);
+        themeBtn.addEventListener("click", () => {
+            applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+    </script>
+</body>
+
+</html>
